@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <!--
-  حياتي — النسخة التانية (Supabase)
-  الملف ده هو "الهيكل" بتاع الصفحة: شاشة الدخول + نفس أقسام النسخة الأولى.
-  الشكل والألوان في style.css، والدخول والحفظ والمزامنة في script.js.
+  حياتي — النسخة التالتة (تصميم جديد)
+  نفس الهيكل الوظيفي زي النسخة التانية بالظبط:
+  شاشة الدخول + الجورنال + الروحاني + المذاكرة + كارت النتيجة من 24.
+  الجديد: سايدبار على الديسكتوب، نافيجيشن تحت على الموبايل، وكارت «الرئيسية»
+  بيلخّص اليوم (قراءة بس — مفيش أي تغيير في الحفظ ولا في السحابة).
+  الشكل والألوان كلها في style.css، والدخول والحفظ والمزامنة في script.js.
 -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7f4">
   <title>حياتي ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fbeaec'/%3E%3Cpath d='M50 82S20 63 20 43a17 17 0 0 1 30-10 17 17 0 0 1 30 10c0 20-30 39-30 39z' fill='%23d97f8b'/%3E%3C/svg%3E">
 
-  <!-- خط عربي من جوجل (لازم نت يكون شغال أول مرة تفتحي الصفحة) -->
+  <!-- خطوط: Tajawal للعربي، وCormorant Garamond للأرقام والعناوين الإنجليزية -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,395 +28,647 @@
        شاشة الدخول — بتظهر لو مش مسجلة دخول
        ========================================================= -->
   <section class="auth-screen" id="authScreen">
-    <div class="auth-card">
-      <h1 class="auth-logo">حياتي <span class="heart">♡</span></h1>
-      <p class="auth-sub">سجّلي دخولك عشان تلاقي يومياتك على الموبايل واللابتوب، ومحدش غيرك يشوفها.</p>
+    <div class="auth-shell">
 
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab is-active" data-auth-tab="signin">تسجيل الدخول</button>
-        <button type="button" class="auth-tab" data-auth-tab="signup">حساب جديد</button>
+      <div class="auth-card">
+        <h1 class="auth-logo">حياتي <span class="heart">♡</span></h1>
+        <p class="auth-latin">Hayati</p>
+        <p class="auth-sub">سجّلي دخولك عشان تلاقي يومياتك على الموبايل واللابتوب، ومحدش غيرك يشوفها.</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" data-auth-tab="signin">تسجيل الدخول</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup">حساب جديد</button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <label class="field">
+            <span class="label">الإيميل</span>
+            <input type="email" id="authEmail" dir="ltr" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+
+          <label class="field">
+            <span class="label">الباسورد</span>
+            <input type="password" id="authPassword" dir="ltr" autocomplete="current-password" placeholder="••••••" minlength="6" required>
+          </label>
+
+          <p class="auth-msg" id="authMsg" role="status"></p>
+
+          <button type="submit" class="btn primary auth-submit" id="authSubmit">دخول</button>
+        </form>
+
+        <p class="auth-hint" id="authHint">لو عندك حساب بالفعل، اكتبي إيميلك والباسورد واضغطي «دخول».</p>
       </div>
 
-      <form id="authForm" novalidate>
-        <label class="field">
-          <span class="label">الإيميل</span>
-          <input type="email" id="authEmail" dir="ltr" autocomplete="email" placeholder="you@example.com" required>
-        </label>
-
-        <label class="field">
-          <span class="label">الباسورد</span>
-          <input type="password" id="authPassword" dir="ltr" autocomplete="current-password" placeholder="••••••" minlength="6" required>
-        </label>
-
-        <p class="auth-msg" id="authMsg" role="status"></p>
-
-        <button type="submit" class="btn primary auth-submit" id="authSubmit">دخول</button>
-      </form>
-
-      <p class="auth-hint" id="authHint">لو عندك حساب بالفعل، اكتبي إيميلك والباسورد واضغطي «دخول».</p>
+      <p class="auth-foot">بياناتك محفوظة في حسابك على السحابة، وفي نسخة على الجهاز كمان لو النت قطع.</p>
     </div>
   </section>
 
   <!-- =========================================================
-       التطبيق نفسه (زي النسخة الأولى بالظبط)
+       التطبيق نفسه
        ========================================================= -->
-  <div id="appRoot">
+  <div id="appRoot" class="app-shell">
 
-    <!-- ================= الهيدر: العنوان واختيار اليوم ================= -->
-    <header class="header">
-      <h1>حياتي <span class="heart">♡</span></h1>
-      <p class="subtitle">الجورنال والروحاني والمذاكرة، كل يوم في صفحة واحدة</p>
-
-      <div class="authbar" id="authBar">
-        <span class="auth-email" id="userEmail" dir="ltr"></span>
-        <button type="button" class="btn ghost btn-small" id="signOutBtn">خروج</button>
+    <!-- ================= السايدبار (ديسكتوب) ================= -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♡</span>
+        <div class="brand-text">
+          <p class="brand-name">حياتي</p>
+          <p class="brand-latin">Hayati</p>
+        </div>
       </div>
 
+      <nav class="side-nav" aria-label="أقسام حياتي">
+        <p class="side-nav-label">أقسامي</p>
+
+        <button type="button" class="tab is-active" data-tab="dashboard" title="الرئيسية">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11 12 4l8 7"/><path d="M6 9.8V20h12V9.8"/>
+          </svg>
+          <span>الرئيسية</span>
+        </button>
+
+        <button type="button" class="tab" data-tab="journal" title="الجورنال">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.2h7"/><path d="M8.5 12h7"/><path d="M8.5 15.8h4"/>
+          </svg>
+          <span>الجورنال</span>
+        </button>
+
+        <button type="button" class="tab" data-tab="spiritual" title="الروحاني">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2z"/>
+          </svg>
+          <span>الروحاني</span>
+        </button>
+
+        <button type="button" class="tab" data-tab="study" title="المذاكرة">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.3c-1.6-1.4-3.7-1.9-8-1.9v13.2c4.3 0 6.4.5 8 1.9 1.6-1.4 3.7-1.9 8-1.9V4.4c-4.3 0-6.4.5-8 1.9z"/><path d="M12 6.3v13.2"/>
+          </svg>
+          <span>المذاكرة</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <p class="side-quote">«قليلاً دائماً، خيرٌ من كثيرٍ منقطع»</p>
+      </div>
+    </aside>
+
+    <!-- ================= المحتوى ================= -->
+    <div class="app-body">
+
+      <!-- الهيدر: الاسم + الحساب -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">الرئيسية</h1>
+          <p class="subtitle" id="pageSubtitle">ملخص يومك في نظرة</p>
+        </div>
+
+        <div class="authbar" id="authBar">
+          <span class="auth-email" id="userEmail" dir="ltr"></span>
+          <button type="button" class="btn ghost btn-small" id="signOutBtn">خروج</button>
+        </div>
+      </header>
+
+      <!-- شريط اليوم: بيتثبت وهو فوق -->
       <div class="datebar">
-        <button type="button" class="btn ghost" id="prevDayBtn">‹ اليوم اللي فات</button>
-        <input type="date" id="dateInput" aria-label="اختاري اليوم">
-        <button type="button" class="btn ghost" id="todayBtn">النهارده</button>
-        <button type="button" class="btn ghost" id="nextDayBtn">اليوم اللي بعده ›</button>
-      </div>
-    </header>
+        <span class="datebar-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M8 3.5v4"/><path d="M16 3.5v4"/><path d="M3.5 10.5h17"/>
+          </svg>
+          اليوم
+        </span>
 
-    <!-- ================= كارت النتيجة ================= -->
-    <section class="score-card">
-      <div class="score-right">
-        <div class="score-num">
-          <span id="scoreDone">0</span><span class="score-slash">/</span><span id="scoreTotal">24</span>
+        <div class="datebar-controls">
+          <button type="button" class="btn ghost btn-icon" id="prevDayBtn" aria-label="اليوم اللي فات" title="اليوم اللي فات">›</button>
+          <input type="date" id="dateInput" aria-label="اختاري اليوم">
+          <button type="button" class="btn ghost btn-icon" id="nextDayBtn" aria-label="اليوم اللي بعده" title="اليوم اللي بعده">‹</button>
+          <button type="button" class="btn ghost btn-small" id="todayBtn">النهارده</button>
         </div>
-        <div class="score-label">نتيجة اليوم</div>
       </div>
-      <div class="score-left">
-        <div class="bar"><div class="bar-fill" id="scoreBar"></div></div>
-        <p class="score-note" id="scoreNote">لسه ما بدأتيش النهارده</p>
-      </div>
-    </section>
 
-    <!-- ================= التابات (الثلاث أقسام) ================= -->
-    <nav class="tabs">
-      <button type="button" class="tab is-active" data-tab="journal">الجورنال</button>
-      <button type="button" class="tab" data-tab="spiritual">الروحاني</button>
-      <button type="button" class="tab" data-tab="study">المذاكرة</button>
+      <!-- ================= كارت النتيجة ================= -->
+      <section class="score-card" aria-label="نتيجة اليوم">
+        <div class="score-right">
+          <div class="score-num">
+            <span id="scoreDone">0</span><span class="score-slash">/</span><span id="scoreTotal">24</span>
+          </div>
+          <div class="score-label">نتيجة اليوم</div>
+        </div>
+
+        <div class="score-left">
+          <div class="bar"><div class="bar-fill" id="scoreBar"></div></div>
+          <p class="score-note" id="scoreNote">لسه ما بدأتيش النهارده</p>
+        </div>
+      </section>
+
+      <main>
+
+        <!-- =========================================================
+             0) الرئيسية (ملخص اليوم — قراءة بس)
+             ========================================================= -->
+        <section class="panel is-active" id="panel-dashboard">
+
+          <div class="welcome-card">
+            <div class="welcome-text">
+              <p class="eyebrow" id="dashDate">—</p>
+              <h2 class="welcome-title"><span id="dashGreeting">أهلاً بيكي</span> <span class="heart">♡</span></h2>
+              <p class="welcome-sub" id="dashSummary">لسه ما بدأتيش النهارده</p>
+            </div>
+
+            <div class="welcome-actions">
+              <button type="button" class="btn primary" data-goto="journal">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 19.5h15"/><path d="M15.6 4.9a2 2 0 0 1 2.8 2.8L9 17.2l-3.6.7.7-3.6z"/>
+                </svg>
+                اكتبي يومياتك
+              </button>
+              <button type="button" class="btn ghost" data-goto="study">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6.3c-1.6-1.4-3.7-1.9-8-1.9v13.2c4.3 0 6.4.5 8 1.9 1.6-1.4 3.7-1.9 8-1.9V4.4c-4.3 0-6.4.5-8 1.9z"/><path d="M12 6.3v13.2"/>
+                </svg>
+                جلسة مذاكرة
+              </button>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+
+            <!-- أولويات اليوم -->
+            <article class="card dash-card dash-card--wide">
+              <header class="dash-head">
+                <h3 class="card-title">
+                  <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 7.5h3v3h-3z"/><path d="M4.5 15h3v3h-3z"/><path d="M11 9h9"/><path d="M11 16.5h9"/>
+                  </svg>
+                  أولويات اليوم
+                </h3>
+                <button type="button" class="link-btn" data-goto="journal">تعديل</button>
+              </header>
+
+              <ul class="dash-priorities" id="dashPriorities"></ul>
+            </article>
+
+            <!-- عادات اليوم -->
+            <article class="card dash-card">
+              <header class="dash-head">
+                <h3 class="card-title">
+                  <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/>
+                  </svg>
+                  عادات اليوم
+                </h3>
+                <span class="pill" id="dashHabitsPill">0/9</span>
+              </header>
+              <div class="meter" aria-hidden="true"><div class="meter-fill" id="dashHabitsBar"></div></div>
+              <p class="dash-note" id="dashHabitsNote">—</p>
+            </article>
+
+            <!-- الروحاني -->
+            <article class="card dash-card">
+              <header class="dash-head">
+                <h3 class="card-title">
+                  <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2z"/>
+                  </svg>
+                  الروحاني
+                </h3>
+                <span class="pill" id="dashSpiritualPill">0/15</span>
+              </header>
+              <div class="meter" aria-hidden="true"><div class="meter-fill" id="dashSpiritualBar"></div></div>
+              <p class="dash-note" id="dashSpiritualNote">—</p>
+            </article>
+
+            <!-- المذاكرة -->
+            <article class="card dash-card">
+              <header class="dash-head">
+                <h3 class="card-title">
+                  <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8.3"/><path d="M12 7.6V12l3 1.8"/>
+                  </svg>
+                  المذاكرة
+                </h3>
+                <span class="pill" id="dashStudyPill">0</span>
+              </header>
+              <p class="dash-note" id="dashStudyNote">—</p>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- =========================================================
+             1) الجورنال
+             ========================================================= -->
+        <section class="panel" id="panel-journal">
+          <div class="panel-grid">
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V6a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8.6 9h6.8"/><path d="M8.6 13h6.8"/>
+                </svg>
+                عنوان اليوم
+              </h2>
+
+              <label class="field">
+                <span class="label">العنوان</span>
+                <input type="text" data-path="journal.title" placeholder="مثلاً: يوم هادي ومرتب">
+              </label>
+
+              <label class="field">
+                <span class="label">هدف اليوم</span>
+                <textarea rows="2" data-path="journal.goal" placeholder="النية بتاعت النهارده إيه؟"></textarea>
+              </label>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 7.5h3v3h-3z"/><path d="M4.5 15h3v3h-3z"/><path d="M11 9h9"/><path d="M11 16.5h9"/>
+                </svg>
+                أولوياتي
+              </h2>
+
+              <div class="priority">
+                <input type="text" data-path="journal.priority1" placeholder="أولوية 1">
+                <label class="check">
+                  <input type="checkbox" data-path="journal.done1">
+                  <span>خلصتها</span>
+                </label>
+              </div>
+
+              <div class="priority">
+                <input type="text" data-path="journal.priority2" placeholder="أولوية 2">
+                <label class="check">
+                  <input type="checkbox" data-path="journal.done2">
+                  <span>خلصتها</span>
+                </label>
+              </div>
+
+              <div class="priority">
+                <input type="text" data-path="journal.priority3" placeholder="أولوية 3">
+                <label class="check">
+                  <input type="checkbox" data-path="journal.done3">
+                  <span>خلصتها</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/>
+                </svg>
+                إحساسي وتأملي
+              </h2>
+
+              <label class="field">
+                <span class="label">إحساسي</span>
+                <textarea rows="2" data-path="journal.feeling" placeholder="حاسة بإيه النهارده؟"></textarea>
+              </label>
+
+              <label class="field">
+                <span class="label">راحة وترفيه</span>
+                <textarea rows="2" data-path="journal.rest" placeholder="عملتي إيه عشان ترتاحي؟"></textarea>
+              </label>
+
+              <label class="field">
+                <span class="label">تأمل اليوم</span>
+                <textarea rows="2" data-path="journal.reflection" placeholder="فكرة واقفة معاكي؟"></textarea>
+              </label>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.3"/><path d="M9 10.2h.01"/><path d="M15 10.2h.01"/><path d="M9.2 15c.8.9 1.7 1.3 2.8 1.3s2-.4 2.8-1.3"/>
+                </svg>
+                حالتي
+              </h2>
+
+              <div class="grid-3">
+                <label class="field">
+                  <span class="label">المزاج</span>
+                  <select data-path="journal.mood">
+                    <option value="">— اختاري —</option>
+                    <option value="منورة">منورة</option>
+                    <option value="كويسة">كويسة</option>
+                    <option value="عادي">عادي</option>
+                    <option value="منخفضة">منخفضة</option>
+                    <option value="تعبانة">تعبانة</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="label">جودة النوم</span>
+                  <select data-path="journal.sleepQuality">
+                    <option value="">— اختاري —</option>
+                    <option value="مرتاحة">مرتاحة</option>
+                    <option value="مقبولة">مقبولة</option>
+                    <option value="وحشة">وحشة</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="label">النشاط بعد ما صحيت</span>
+                  <select data-path="journal.activity">
+                    <option value="">— اختاري —</option>
+                    <option value="نشيطة">نشيطة</option>
+                    <option value="عادي">عادي</option>
+                    <option value="كسلانة">كسلانة</option>
+                    <option value="مرهقة">مرهقة</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.5l4.2 4.2L19 7"/>
+                </svg>
+                عادات اليوم
+              </h2>
+              <p class="hint">الحاجات الصغيرة دي داخلة في نتيجة اليوم من 24، زي نوشن بالظبط.</p>
+
+              <div class="checks">
+                <label class="check"><input type="checkbox" data-path="journal.wroteJournal"><span>كتبت يومياتي</span></label>
+                <label class="check"><input type="checkbox" data-path="journal.wokeOnTime"><span>صحيت في ميعادي</span></label>
+                <label class="check"><input type="checkbox" data-path="journal.sleptOnTime"><span>نمت في ميعادي</span></label>
+                <label class="check"><input type="checkbox" data-path="journal.read"><span>قراءة</span></label>
+                <label class="check"><input type="checkbox" data-path="journal.solvedProblem"><span>حل مشكلة</span></label>
+                <label class="check"><input type="checkbox" data-path="journal.socialFree"><span>سوشيال فري</span></label>
+              </div>
+
+              <div class="grid-2 field-row">
+                <label class="field">
+                  <span class="label">مية (كبايات)</span>
+                  <input type="number" min="0" max="20" data-path="journal.water" placeholder="8">
+                </label>
+
+                <label class="field">
+                  <span class="label">حركة (دقايق)</span>
+                  <input type="number" min="0" max="600" data-path="journal.movement" placeholder="30">
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             2) الروحاني
+             ========================================================= -->
+        <section class="panel" id="panel-spiritual">
+          <div class="panel-grid">
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20V9.5"/><path d="M4 9.5c3.2 0 5.5-2.6 5.5-5.5"/><path d="M9.5 4c0 2.9 2.3 5.5 5.5 5.5"/><path d="M4 14.5h11.5"/><path d="M15.5 9.5V20"/>
+                </svg>
+                الصلوات
+              </h2>
+              <p class="hint">لو اختارتي «عذر شرعي» الفرض بيتشال من أصل النتيجة، مش بيتحسب عليكي.</p>
+
+              <div class="prayer">
+                <span class="prayer-name">الفجر</span>
+                <select data-path="spiritual.fajr">
+                  <option value="">—</option>
+                  <option value="في وقتها">في وقتها</option>
+                  <option value="متأخرة">متأخرة</option>
+                  <option value="مفيش">مفيش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">الظهر</span>
+                <select data-path="spiritual.dhuhr">
+                  <option value="">—</option>
+                  <option value="في وقتها">في وقتها</option>
+                  <option value="متأخرة">متأخرة</option>
+                  <option value="مفيش">مفيش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">العصر</span>
+                <select data-path="spiritual.asr">
+                  <option value="">—</option>
+                  <option value="في وقتها">في وقتها</option>
+                  <option value="متأخرة">متأخرة</option>
+                  <option value="مفيش">مفيش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">المغرب</span>
+                <select data-path="spiritual.maghrib">
+                  <option value="">—</option>
+                  <option value="في وقتها">في وقتها</option>
+                  <option value="متأخرة">متأخرة</option>
+                  <option value="مفيش">مفيش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">العشاء</span>
+                <select data-path="spiritual.isha">
+                  <option value="">—</option>
+                  <option value="أخرتها شوية علشان سنة">أخرتها شوية علشان سنة</option>
+                  <option value="في وقتها">في وقتها</option>
+                  <option value="متأخرة">متأخرة</option>
+                  <option value="مفيش">مفيش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4.5l1.9 4.6 4.6 1.9-4.6 1.9L12 17.5l-1.9-4.6L5.5 11l4.6-1.9z"/>
+                </svg>
+                السنن
+              </h2>
+
+              <div class="prayer">
+                <span class="prayer-name">سنة الفجر</span>
+                <select data-path="spiritual.sunnahFajr">
+                  <option value="">—</option>
+                  <option value="صليتها">صليتها</option>
+                  <option value="مصليتهاش">مصليتهاش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">سنة قبل الظهر</span>
+                <select data-path="spiritual.sunnahBeforeDhuhr">
+                  <option value="">—</option>
+                  <option value="صليتها">صليتها</option>
+                  <option value="مصليتهاش">مصليتهاش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">سنة بعد الظهر</span>
+                <select data-path="spiritual.sunnahAfterDhuhr">
+                  <option value="">—</option>
+                  <option value="صليتها">صليتها</option>
+                  <option value="مصليتهاش">مصليتهاش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">سنة المغرب</span>
+                <select data-path="spiritual.sunnahMaghrib">
+                  <option value="">—</option>
+                  <option value="صليتها">صليتها</option>
+                  <option value="مصليتهاش">مصليتهاش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+
+              <div class="prayer">
+                <span class="prayer-name">سنة العشاء</span>
+                <select data-path="spiritual.sunnahIsha">
+                  <option value="">—</option>
+                  <option value="صليتها">صليتها</option>
+                  <option value="مصليتهاش">مصليتهاش</option>
+                  <option value="عذر شرعي">عذر شرعي</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6.3c-1.6-1.4-3.7-1.9-8-1.9v13.2c4.3 0 6.4.5 8 1.9 1.6-1.4 3.7-1.9 8-1.9V4.4c-4.3 0-6.4.5-8 1.9z"/><path d="M12 6.3v13.2"/>
+                </svg>
+                الأذكار والقرآن
+              </h2>
+
+              <div class="checks">
+                <label class="check"><input type="checkbox" data-path="spiritual.morningAdhkar"><span>أذكار الصباح</span></label>
+                <label class="check"><input type="checkbox" data-path="spiritual.eveningAdhkar"><span>أذكار المساء</span></label>
+                <label class="check"><input type="checkbox" data-path="spiritual.quranRead"><span>قرأت قرآن</span></label>
+                <label class="check"><input type="checkbox" data-path="spiritual.quranMemorized"><span>حفظت قرآن</span></label>
+                <label class="check"><input type="checkbox" data-path="spiritual.quranRevised"><span>راجعت قرآن</span></label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span class="label">ورد قراءة قرآن</span>
+                  <input type="text" data-path="spiritual.wirdRead" placeholder="من سورة … لسورة …">
+                </label>
+
+                <label class="field">
+                  <span class="label">ورد حفظ قرآن</span>
+                  <input type="text" data-path="spiritual.wirdMemorize" placeholder="حفظت إيه النهارده؟">
+                </label>
+
+                <label class="field">
+                  <span class="label">ورد مراجعة قرآن</span>
+                  <input type="text" data-path="spiritual.wirdRevise" placeholder="راجعت إيه؟">
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">
+                <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.3"/><path d="M12 16v-4.2"/><path d="M12 8.6h.01"/>
+                </svg>
+                معلومة وموعد
+              </h2>
+
+              <label class="field">
+                <span class="label">معلومة دينية</span>
+                <textarea rows="2" data-path="spiritual.religiousFact" placeholder="معلومة عجبتك النهارده؟"></textarea>
+              </label>
+
+              <label class="field">
+                <span class="label">موعد أذان الفجر</span>
+                <input type="text" data-path="spiritual.fajrAdhanTime" placeholder="مثلاً: 5:12">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             3) المذاكرة
+             ========================================================= -->
+        <section class="panel" id="panel-study">
+          <div class="card">
+            <h2 class="card-title">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.3"/><path d="M12 7.6V12l3 1.8"/>
+              </svg>
+              جلسات المذاكرة
+            </h2>
+            <p class="hint">تقدري تسجلي أكتر من جلسة في اليوم، كل جلسة لوحدها.</p>
+
+            <!-- الجلسات بتتضاف هنا بالـ JavaScript -->
+            <div id="sessionsList"></div>
+
+            <button type="button" class="btn primary add-session" id="addSessionBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 6v12"/><path d="M6 12h12"/>
+              </svg>
+              جلسة جديدة
+            </button>
+
+            <div class="checks study-checks">
+              <label class="check"><input type="checkbox" data-path="habits.englishStudied"><span>ذاكرت إنجلش</span></label>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <p class="sync-status" id="syncStatus">بنجهّز…</p>
+        <p>بياناتك محفوظة في حسابك على السحابة، وفي نسخة على الجهاز كمان لو النت قطع.</p>
+      </footer>
+    </div>
+
+    <!-- ================= نافيجيشن الموبايل (تحت) ================= -->
+    <nav class="bottom-nav" aria-label="أقسام حياتي">
+      <button type="button" class="tab is-active" data-tab="dashboard" aria-label="الرئيسية">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11 12 4l8 7"/><path d="M6 9.8V20h12V9.8"/>
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+
+      <button type="button" class="tab" data-tab="journal" aria-label="الجورنال">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.2h7"/><path d="M8.5 12h7"/><path d="M8.5 15.8h4"/>
+        </svg>
+        <span>الجورنال</span>
+      </button>
+
+      <button type="button" class="tab" data-tab="spiritual" aria-label="الروحاني">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2z"/>
+        </svg>
+        <span>الروحاني</span>
+      </button>
+
+      <button type="button" class="tab" data-tab="study" aria-label="المذاكرة">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6.3c-1.6-1.4-3.7-1.9-8-1.9v13.2c4.3 0 6.4.5 8 1.9 1.6-1.4 3.7-1.9 8-1.9V4.4c-4.3 0-6.4.5-8 1.9z"/><path d="M12 6.3v13.2"/>
+        </svg>
+        <span>المذاكرة</span>
+      </button>
     </nav>
-
-    <main>
-
-      <!-- =========================================================
-           1) الجورنال
-           ========================================================= -->
-      <section class="panel is-active" id="panel-journal">
-
-        <div class="card">
-          <label class="field">
-            <span class="label">العنوان</span>
-            <input type="text" data-path="journal.title" placeholder="مثلاً: يوم هادي ومرتب">
-          </label>
-
-          <label class="field">
-            <span class="label">هدف اليوم</span>
-            <textarea rows="2" data-path="journal.goal" placeholder="النية بتاعت النهارده إيه؟"></textarea>
-          </label>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">أولوياتي</h2>
-
-          <div class="priority">
-            <input type="text" data-path="journal.priority1" placeholder="أولوية 1">
-            <label class="check">
-              <input type="checkbox" data-path="journal.done1">
-              <span>خلصتها</span>
-            </label>
-          </div>
-
-          <div class="priority">
-            <input type="text" data-path="journal.priority2" placeholder="أولوية 2">
-            <label class="check">
-              <input type="checkbox" data-path="journal.done2">
-              <span>خلصتها</span>
-            </label>
-          </div>
-
-          <div class="priority">
-            <input type="text" data-path="journal.priority3" placeholder="أولوية 3">
-            <label class="check">
-              <input type="checkbox" data-path="journal.done3">
-              <span>خلصتها</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="card">
-          <label class="field">
-            <span class="label">إحساسي</span>
-            <textarea rows="2" data-path="journal.feeling" placeholder="حاسة بإيه النهارده؟"></textarea>
-          </label>
-
-          <label class="field">
-            <span class="label">راحة وترفيه</span>
-            <textarea rows="2" data-path="journal.rest" placeholder="عملتي إيه عشان ترتاحي؟"></textarea>
-          </label>
-
-          <label class="field">
-            <span class="label">تأمل اليوم</span>
-            <textarea rows="2" data-path="journal.reflection" placeholder="فكرة واقفة معاكي؟"></textarea>
-          </label>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">حالتي</h2>
-
-          <div class="grid-3">
-            <label class="field">
-              <span class="label">المزاج</span>
-              <select data-path="journal.mood">
-                <option value="">— اختاري —</option>
-                <option value="منورة">منورة</option>
-                <option value="كويسة">كويسة</option>
-                <option value="عادي">عادي</option>
-                <option value="منخفضة">منخفضة</option>
-                <option value="تعبانة">تعبانة</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span class="label">جودة النوم</span>
-              <select data-path="journal.sleepQuality">
-                <option value="">— اختاري —</option>
-                <option value="مرتاحة">مرتاحة</option>
-                <option value="مقبولة">مقبولة</option>
-                <option value="وحشة">وحشة</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span class="label">النشاط بعد ما صحيت</span>
-              <select data-path="journal.activity">
-                <option value="">— اختاري —</option>
-                <option value="نشيطة">نشيطة</option>
-                <option value="عادي">عادي</option>
-                <option value="كسلانة">كسلانة</option>
-                <option value="مرهقة">مرهقة</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">عادات اليوم</h2>
-          <p class="hint">الحاجات الصغيرة دي داخلة في نتيجة اليوم من 24، زي نوشن بالظبط.</p>
-
-          <div class="checks">
-            <label class="check"><input type="checkbox" data-path="journal.wroteJournal"><span>كتبت يومياتي</span></label>
-            <label class="check"><input type="checkbox" data-path="journal.wokeOnTime"><span>صحيت في ميعادي</span></label>
-            <label class="check"><input type="checkbox" data-path="journal.sleptOnTime"><span>نمت في ميعادي</span></label>
-            <label class="check"><input type="checkbox" data-path="journal.read"><span>قراءة</span></label>
-            <label class="check"><input type="checkbox" data-path="journal.solvedProblem"><span>حل مشكلة</span></label>
-            <label class="check"><input type="checkbox" data-path="journal.socialFree"><span>سوشيال فري</span></label>
-          </div>
-
-          <div class="grid-2">
-            <label class="field">
-              <span class="label">مية (كبايات)</span>
-              <input type="number" min="0" max="20" data-path="journal.water" placeholder="8">
-            </label>
-
-            <label class="field">
-              <span class="label">حركة (دقايق)</span>
-              <input type="number" min="0" max="600" data-path="journal.movement" placeholder="30">
-            </label>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           2) الروحاني
-           ========================================================= -->
-      <section class="panel" id="panel-spiritual">
-
-        <div class="card">
-          <h2 class="card-title">الصلوات</h2>
-          <p class="hint">لو اختارتي «عذر شرعي» الفرض بيتشال من أصل النتيجة، مش بيتحسب عليكي.</p>
-
-          <div class="prayer">
-            <span class="prayer-name">الفجر</span>
-            <select data-path="spiritual.fajr">
-              <option value="">—</option>
-              <option value="في وقتها">في وقتها</option>
-              <option value="متأخرة">متأخرة</option>
-              <option value="مفيش">مفيش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">الظهر</span>
-            <select data-path="spiritual.dhuhr">
-              <option value="">—</option>
-              <option value="في وقتها">في وقتها</option>
-              <option value="متأخرة">متأخرة</option>
-              <option value="مفيش">مفيش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">العصر</span>
-            <select data-path="spiritual.asr">
-              <option value="">—</option>
-              <option value="في وقتها">في وقتها</option>
-              <option value="متأخرة">متأخرة</option>
-              <option value="مفيش">مفيش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">المغرب</span>
-            <select data-path="spiritual.maghrib">
-              <option value="">—</option>
-              <option value="في وقتها">في وقتها</option>
-              <option value="متأخرة">متأخرة</option>
-              <option value="مفيش">مفيش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">العشاء</span>
-            <select data-path="spiritual.isha">
-              <option value="">—</option>
-              <option value="أخرتها شوية علشان سنة">أخرتها شوية علشان سنة</option>
-              <option value="في وقتها">في وقتها</option>
-              <option value="متأخرة">متأخرة</option>
-              <option value="مفيش">مفيش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">السنن</h2>
-
-          <div class="prayer">
-            <span class="prayer-name">سنة الفجر</span>
-            <select data-path="spiritual.sunnahFajr">
-              <option value="">—</option>
-              <option value="صليتها">صليتها</option>
-              <option value="مصليتهاش">مصليتهاش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">سنة قبل الظهر</span>
-            <select data-path="spiritual.sunnahBeforeDhuhr">
-              <option value="">—</option>
-              <option value="صليتها">صليتها</option>
-              <option value="مصليتهاش">مصليتهاش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">سنة بعد الظهر</span>
-            <select data-path="spiritual.sunnahAfterDhuhr">
-              <option value="">—</option>
-              <option value="صليتها">صليتها</option>
-              <option value="مصليتهاش">مصليتهاش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">سنة المغرب</span>
-            <select data-path="spiritual.sunnahMaghrib">
-              <option value="">—</option>
-              <option value="صليتها">صليتها</option>
-              <option value="مصليتهاش">مصليتهاش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-
-          <div class="prayer">
-            <span class="prayer-name">سنة العشاء</span>
-            <select data-path="spiritual.sunnahIsha">
-              <option value="">—</option>
-              <option value="صليتها">صليتها</option>
-              <option value="مصليتهاش">مصليتهاش</option>
-              <option value="عذر شرعي">عذر شرعي</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">الأذكار والقرآن</h2>
-
-          <div class="checks">
-            <label class="check"><input type="checkbox" data-path="spiritual.morningAdhkar"><span>أذكار الصباح</span></label>
-            <label class="check"><input type="checkbox" data-path="spiritual.eveningAdhkar"><span>أذكار المساء</span></label>
-            <label class="check"><input type="checkbox" data-path="spiritual.quranRead"><span>قرأت قرآن</span></label>
-            <label class="check"><input type="checkbox" data-path="spiritual.quranMemorized"><span>حفظت قرآن</span></label>
-            <label class="check"><input type="checkbox" data-path="spiritual.quranRevised"><span>راجعت قرآن</span></label>
-          </div>
-
-          <label class="field">
-            <span class="label">ورد قراءة قرآن</span>
-            <input type="text" data-path="spiritual.wirdRead" placeholder="من سورة … لسورة …">
-          </label>
-
-          <label class="field">
-            <span class="label">ورد حفظ قرآن</span>
-            <input type="text" data-path="spiritual.wirdMemorize" placeholder="حفظت إيه النهارده؟">
-          </label>
-
-          <label class="field">
-            <span class="label">ورد مراجعة قرآن</span>
-            <input type="text" data-path="spiritual.wirdRevise" placeholder="راجعت إيه؟">
-          </label>
-        </div>
-
-        <div class="card">
-          <label class="field">
-            <span class="label">معلومة دينية</span>
-            <textarea rows="2" data-path="spiritual.religiousFact" placeholder="معلومة عجبتك النهارده؟"></textarea>
-          </label>
-
-          <label class="field">
-            <span class="label">موعد أذان الفجر</span>
-            <input type="text" data-path="spiritual.fajrAdhanTime" placeholder="مثلاً: 5:12">
-          </label>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           3) المذاكرة
-           ========================================================= -->
-      <section class="panel" id="panel-study">
-
-        <div class="card">
-          <h2 class="card-title">جلسات المذاكرة</h2>
-          <p class="hint">تقدري تسجلي أكتر من جلسة في اليوم، كل جلسة لوحدها.</p>
-
-          <!-- الجلسات بتتضاف هنا بالـ JavaScript -->
-          <div id="sessionsList"></div>
-
-          <button type="button" class="btn primary" id="addSessionBtn">+ جلسة جديدة</button>
-
-          <div class="checks" style="margin-top:18px">
-            <label class="check"><input type="checkbox" data-path="habits.englishStudied"><span>ذاكرت إنجلش</span></label>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <footer class="footer">
-      <p class="sync-status" id="syncStatus">بنجهّز…</p>
-      <p>بياناتك محفوظة في حسابك على السحابة، وفي نسخة على الجهاز كمان لو النت قطع.</p>
-    </footer>
   </div>
 
   <!-- مكتبة Supabase (بتتقرأ من CDN، مفيش build ولا npm) -->

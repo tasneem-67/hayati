@@ -939,3 +939,301 @@ function init() {
 }
 
 init();
+
+/* =========================================================
+   إضافات التصميم الجديد — عنوان الصفحة ولوحة «الرئيسية»
+   ---------------------------------------------------------
+   كل اللي تحت ده قراءة بس. بيقرأ من نفس currentDay ونفس
+   computeScore اللي فوق. مفيش أي تغيير في: الحفظ، الرفع
+   للسحابة، الدخول، الفورمولا من 24، ولا أي خانة من الخانات.
+   ========================================================= */
+
+var OWNER_NAME = "تسنيم";
+
+var PAGE_META = {
+  dashboard: ["الرئيسية", "ملخص يومك في نظرة"],
+  journal: ["الجورنال", "إحساسك وأولوياتك وعاداتك"],
+  spiritual: ["الروحاني", "الصلوات والسنن والأذكار والقرآن"],
+  study: ["المذاكرة", "جلسات المذاكرة وتفاصيلها"]
+};
+
+var PRAYER_NAMES = ["الفجر", "الظهر", "العصر", "المغرب", "العشاء"];
+
+var HABIT_NAMES = [
+  "صحيت في ميعادي",
+  "نمت في ميعادي",
+  "قراءة",
+  "حل مشكلة",
+  "كتبت يومياتي",
+  "سوشيال فري",
+  "ذاكرت إنجلش",
+  "مية 8 كبايات",
+  "حركة"
+];
+
+function setText(id, text) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function updatePageTitle(tabName) {
+  var meta = PAGE_META[tabName] || PAGE_META.dashboard;
+  setText("pageTitle", meta[0]);
+  setText("pageSubtitle", meta[1]);
+}
+
+// «الاثنين 14 ديسمبر 2026» — بأرقام لاتينية عشان تبقى زي نتيجة اليوم
+function dashboardDateLabel(dateStr) {
+  var parts = String(dateStr || "").split("-");
+  if (parts.length !== 3) return "";
+  var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (isNaN(d.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    }).format(d);
+  } catch (err) {
+    return String(dateStr);
+  }
+}
+
+function greetingWord() {
+  var h = new Date().getHours();
+  return h < 12 ? "صباح الخير" : "مساء الخير";
+}
+
+// نضبط البيل والشرطة والنوتة بتاعة كارت في الداشبورد
+function setDashCard(prefix, done, total, note) {
+  var pill = document.getElementById(prefix + "Pill");
+  var bar = document.getElementById(prefix + "Bar");
+  var noteEl = document.getElementById(prefix + "Note");
+
+  if (pill) pill.textContent = String(done) + "/" + String(total);
+  if (bar) bar.style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + "%";
+  if (noteEl) noteEl.textContent = note;
+}
+
+function renderDashPriorities(day) {
+  var list = document.getElementById("dashPriorities");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  var journal = day && day.journal ? day.journal : null;
+  var items = [];
+
+  if (journal) {
+    [1, 2, 3].forEach(function (i) {
+      var text = String(journal["priority" + i] || "").trim();
+      if (text) items.push({ text: text, done: Boolean(journal["done" + i]) });
+    });
+  }
+
+  if (items.length === 0) {
+    var empty = document.createElement("li");
+    empty.className = "dash-empty";
+    empty.textContent = "لسه مفيش أولويات مكتوبة النهارده — اكتبي أهم 3 حاجات.";
+    list.appendChild(empty);
+    return;
+  }
+
+  items.forEach(function (item) {
+    var li = document.createElement("li");
+    if (item.done) li.className = "is-done";
+
+    var box = document.createElement("span");
+    box.className = "dash-pri-box";
+    box.setAttribute("aria-hidden", "true");
+    box.textContent = "✓";
+
+    var text = document.createElement("span");
+    text.className = "dash-pri-text";
+    text.textContent = item.text;
+
+    li.appendChild(box);
+    li.appendChild(text);
+    list.appendChild(li);
+  });
+}
+
+// نفس منطق الفورمولا بالظبط، بس للعرض في الداشبورد
+function dashboardCounts(day) {
+  var j = day.journal || {};
+  var sp = day.spiritual || {};
+  var h = day.habits || {};
+
+  function prayed(v) {
+    return v !== "" && v !== "مفيش" && v !== "عذر شرعي";
+  }
+
+  function sunnahDone(v) {
+    return v === "صليتها";
+  }
+
+  var habitSlots = [
+    j.wokeOnTime, j.sleptOnTime, j.read, j.solvedProblem,
+    j.wroteJournal, j.socialFree, h.englishStudied,
+    Number(j.water) >= 8, Number(j.movement) > 0
+  ];
+
+  var prayers = [sp.fajr, sp.dhuhr, sp.asr, sp.maghrib, sp.isha];
+  var sunnahs = [
+    sp.sunnahFajr, sp.sunnahBeforeDhuhr, sp.sunnahAfterDhuhr,
+    sp.sunnahMaghrib, sp.sunnahIsha
+  ];
+  var adhkar = [
+    sp.morningAdhkar, sp.eveningAdhkar,
+    sp.quranRead, sp.quranMemorized, sp.quranRevised
+  ];
+
+  var missingHabits = [];
+  habitSlots.forEach(function (value, i) {
+    if (!value) missingHabits.push(HABIT_NAMES[i]);
+  });
+
+  var remainingPrayers = [];
+  prayers.forEach(function (value, i) {
+    if (!prayed(value) && value !== "عذر شرعي") remainingPrayers.push(PRAYER_NAMES[i]);
+  });
+
+  var prayersDone = prayers.filter(prayed).length;
+  var sunnahsDone = sunnahs.filter(sunnahDone).length;
+  var adhkarDone = adhkar.filter(Boolean).length;
+  var excuses = prayers.concat(sunnahs).filter(function (v) {
+    return v === "عذر شرعي";
+  }).length;
+
+  var sessions = Array.isArray(day.sessions) ? day.sessions : [];
+  var needsReview = sessions.filter(function (s) {
+    return s && s.needsReview;
+  }).length;
+
+  return {
+    habitsDone: habitSlots.filter(Boolean).length,
+    habitsTotal: habitSlots.length,
+    missingHabits: missingHabits,
+    prayersDone: prayersDone,
+    sunnahsDone: sunnahsDone,
+    adhkarDone: adhkarDone,
+    remainingPrayers: remainingPrayers,
+    spiritualDone: prayersDone + sunnahsDone + adhkarDone,
+    spiritualTotal: 15 - excuses,
+    excuses: excuses,
+    sessions: sessions,
+    needsReview: needsReview
+  };
+}
+
+function renderDashboard() {
+  if (!document.getElementById("dashDate")) return;
+
+  var day = (typeof currentDay !== "undefined" && currentDay) ? currentDay : null;
+  var dateStr = (typeof currentDate !== "undefined" && currentDate) ? currentDate : "";
+
+  setText("dashDate", dashboardDateLabel(dateStr));
+  setText("dashGreeting", greetingWord() + " يا " + OWNER_NAME);
+
+  if (!day) {
+    setText("dashSummary", "لسه ما بدأتيش النهارده — أول خطوة صغيرة وتبدأي ♡");
+    renderDashPriorities(null);
+    setDashCard("dashHabits", 0, 9, "لسه مفيش حاجة مسجلة النهارده.");
+    setDashCard("dashSpiritual", 0, 15, "لسه مفيش صلوات متسجلة النهارده.");
+    setDashCard("dashStudy", 0, 0, "لسه مفيش جلسات مذاكرة النهارده.");
+    return;
+  }
+
+  // 1) جملة الملخص جنب الترحيب
+  var score = computeScore(day);
+  var summary;
+  if (score.done === 0) {
+    summary = "لسه ما بدأتيش النهارده — أول خطوة صغيرة وتبدأي ♡";
+  } else {
+    summary = "خلصتي " + score.done + " من " + score.total + " بنود النهارده (" + score.percent + "%)";
+    if (score.excuses > 0) summary += " بعد ما اتشال " + score.excuses + " عذر شرعي";
+  }
+  setText("dashSummary", summary);
+
+  // 2) أولويات اليوم
+  renderDashPriorities(day);
+
+  var counts = dashboardCounts(day);
+
+  // 3) عادات اليوم
+  var habitsNote;
+  if (counts.habitsDone === counts.habitsTotal) {
+    habitsNote = "كل عادات اليوم خلصت ♡";
+  } else if (counts.habitsDone === 0) {
+    habitsNote = "لسه مفيش عادات متسجلة النهارده.";
+  } else {
+    habitsNote = "فاضل " + (counts.habitsTotal - counts.habitsDone) + ": " +
+      counts.missingHabits.slice(0, 3).join("، ") +
+      (counts.missingHabits.length > 3 ? " وكمان " + (counts.missingHabits.length - 3) : "");
+  }
+  setDashCard("dashHabits", counts.habitsDone, counts.habitsTotal, habitsNote);
+
+  // 4) الروحاني
+  var spiritualNote = "صلوات " + counts.prayersDone + " · سنن " + counts.sunnahsDone +
+    " · أذكار وقرآن " + counts.adhkarDone;
+  if (counts.remainingPrayers.length > 0) {
+    spiritualNote += " — فاضل: " + counts.remainingPrayers.join("، ");
+  } else if (counts.prayersDone > 0) {
+    spiritualNote += " — الصلوات كاملة ♡";
+  }
+  if (counts.excuses > 0) {
+    spiritualNote += " (من غير " + counts.excuses + " عذر شرعي)";
+  }
+  setDashCard("dashSpiritual", counts.spiritualDone, counts.spiritualTotal, spiritualNote);
+
+  // 5) المذاكرة
+  var studyNote;
+  if (counts.sessions.length === 0) {
+    studyNote = "لسه مفيش جلسات النهارده — اضغطي «جلسة مذاكرة» وابدأي.";
+  } else {
+    var subjects = [];
+    counts.sessions.forEach(function (s) {
+      var subject = s && s.subject ? String(s.subject).trim() : "";
+      if (subject && subjects.indexOf(subject) === -1) subjects.push(subject);
+    });
+    studyNote = counts.sessions.length + (counts.sessions.length === 1 ? " جلسة" : " جلسات");
+    if (subjects.length > 0) studyNote += " · " + subjects.slice(0, 3).join("، ");
+    if (counts.needsReview > 0) studyNote += " · " + counts.needsReview + " محتاجة مراجعة";
+  }
+  setDashCard("dashStudy", counts.sessions.length, 0, studyNote);
+  var studyPill = document.getElementById("dashStudyPill");
+  if (studyPill) studyPill.textContent = String(counts.sessions.length);
+}
+
+function initDashboard() {
+  // كل زرار قسم: نغيّر عنوان الصفحة ونحدّث الداشبورد
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      updatePageTitle(tab.getAttribute("data-tab"));
+      setTimeout(renderDashboard, 0);
+    });
+  });
+
+  // أزرار الشورت كت: بتضغط على تاب القسم نفسه
+  document.querySelectorAll("[data-goto]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.querySelector('.tab[data-tab="' + btn.getAttribute("data-goto") + '"]');
+      if (target) target.click();
+    });
+  });
+
+  // أي تعديل في أي خانة: نحدّث أرقام الداشبورد
+  document.addEventListener("input", renderDashboard);
+  document.addEventListener("change", renderDashboard);
+
+  renderDashboard();
+}
+
+// نلفّ renderDay عشان الداشبورد يتحدّث مع تغيير اليوم أو تحميل البيانات
+if (typeof renderDay === "function") {
+  var baseRenderDay = renderDay;
+  renderDay = function () {
+    baseRenderDay();
+    renderDashboard();
+  };
+}
+
+initDashboard();
