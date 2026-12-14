@@ -12,14 +12,14 @@
   --pink: #fba0a7;
   --pink-btn: #ee979e;
   --pink-hover: #cca19b;
-  --beige: #fdf7f2;
-  --card: #ffffff;
-  --line: #f0e2da;
-  --text: #4a3f3f;
-  --muted: #9a8c86;
-  --shadow: 0 6px 18px rgba(204, 161, 155, 0.18);
-  --ok: #6f9a7c;
-  --warn: #b98a5e;
+  --beige: #0e0c10;
+  --card: #17141a;
+  --line: #2b2530;
+  --text: #f4eee9;
+  --muted: #a89b96;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --ok: #7fbf95;
+  --warn: #d8a06a;
 }
 
 /* تصفير بسيط: نشيل المسافات الافتراضية بتاعة المتصفح */
@@ -84,7 +84,7 @@ body:not(.auth-mode) .auth-screen {
 .auth-tabs {
   display: flex;
   gap: 6px;
-  background: #fdf1ef;
+  background: #241f27;
   border-radius: 14px;
   padding: 5px;
   margin-bottom: 18px;
@@ -105,7 +105,7 @@ body:not(.auth-mode) .auth-screen {
 
 .auth-tab.is-active {
   background: var(--pink);
-  color: #fff;
+  color: #241419;
   font-weight: 700;
 }
 
@@ -155,7 +155,7 @@ body:not(.auth-mode) .auth-screen {
 }
 
 .auth-email {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 3px 12px;
@@ -216,7 +216,7 @@ body:not(.auth-mode) .auth-screen {
   display: flex;
   gap: 18px;
   align-items: center;
-  background: linear-gradient(135deg, #fff 0%, #fff4f4 100%);
+  background: linear-gradient(135deg, #1d1921 0%, #2a2028 100%);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 18px 20px;
@@ -253,7 +253,7 @@ body:not(.auth-mode) .auth-screen {
 
 .bar {
   height: 12px;
-  background: #f7e8e4;
+  background: #2a2028;
   border-radius: 20px;
   overflow: hidden;
 }
@@ -297,13 +297,13 @@ body:not(.auth-mode) .auth-screen {
 }
 
 .tab:hover {
-  background: #fdf1ef;
+  background: #241f27;
   color: var(--text);
 }
 
 .tab.is-active {
   background: var(--pink);
-  color: #fff;
+  color: #241419;
   font-weight: 700;
 }
 
@@ -371,7 +371,7 @@ select {
   font-family: inherit;
   font-size: 15px;
   color: var(--text);
-  background: #fffdfc;
+  background: #1d1921;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 10px 12px;
@@ -470,7 +470,7 @@ select:focus {
   border-radius: 14px;
   padding: 14px;
   margin-bottom: 14px;
-  background: #fffbf9;
+  background: #1d1921;
 }
 
 .session-head {
@@ -493,13 +493,13 @@ select:focus {
   padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--card);
   color: var(--muted);
   cursor: pointer;
 }
 
 .btn-delete:hover {
-  background: #fdeeee;
+  background: #2a2028;
   border-color: var(--pink);
   color: var(--pink-btn);
 }
@@ -521,7 +521,7 @@ select:focus {
 
 .btn.primary {
   background: var(--pink-btn);
-  color: #fff;
+  color: #241419;
   font-weight: 500;
 }
 
@@ -537,7 +537,7 @@ select:focus {
 
 .btn.ghost:hover {
   background: var(--pink-hover);
-  color: #fff;
+  color: #241419;
   border-color: var(--pink-hover);
 }
 
