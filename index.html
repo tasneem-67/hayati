@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!--
+  حياتي — النسخة التانية (Supabase)
+  الملف ده هو "الهيكل" بتاع الصفحة: شاشة الدخول + نفس أقسام النسخة الأولى.
+  الشكل والألوان في style.css، والدخول والحفظ والمزامنة في script.js.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حياتي ♡</title>
+
+  <!-- خط عربي من جوجل (لازم نت يكون شغال أول مرة تفتحي الصفحة) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-mode">
+
+  <!-- =========================================================
+       شاشة الدخول — بتظهر لو مش مسجلة دخول
+       ========================================================= -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <h1 class="auth-logo">حياتي <span class="heart">♡</span></h1>
+      <p class="auth-sub">سجّلي دخولك عشان تلاقي يومياتك على الموبايل واللابتوب، ومحدش غيرك يشوفها.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab is-active" data-auth-tab="signin">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">حساب جديد</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <label class="field">
+          <span class="label">الإيميل</span>
+          <input type="email" id="authEmail" dir="ltr" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+
+        <label class="field">
+          <span class="label">الباسورد</span>
+          <input type="password" id="authPassword" dir="ltr" autocomplete="current-password" placeholder="••••••" minlength="6" required>
+        </label>
+
+        <p class="auth-msg" id="authMsg" role="status"></p>
+
+        <button type="submit" class="btn primary auth-submit" id="authSubmit">دخول</button>
+      </form>
+
+      <p class="auth-hint" id="authHint">لو عندك حساب بالفعل، اكتبي إيميلك والباسورد واضغطي «دخول».</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       التطبيق نفسه (زي النسخة الأولى بالظبط)
+       ========================================================= -->
+  <div id="appRoot">
+
+    <!-- ================= الهيدر: العنوان واختيار اليوم ================= -->
+    <header class="header">
+      <h1>حياتي <span class="heart">♡</span></h1>
+      <p class="subtitle">الجورنال والروحاني والمذاكرة، كل يوم في صفحة واحدة</p>
+
+      <div class="authbar" id="authBar">
+        <span class="auth-email" id="userEmail" dir="ltr"></span>
+        <button type="button" class="btn ghost btn-small" id="signOutBtn">خروج</button>
+      </div>
+
+      <div class="datebar">
+        <button type="button" class="btn ghost" id="prevDayBtn">‹ اليوم اللي فات</button>
+        <input type="date" id="dateInput" aria-label="اختاري اليوم">
+        <button type="button" class="btn ghost" id="todayBtn">النهارده</button>
+        <button type="button" class="btn ghost" id="nextDayBtn">اليوم اللي بعده ›</button>
+      </div>
+    </header>
+
+    <!-- ================= كارت النتيجة ================= -->
+    <section class="score-card">
+      <div class="score-right">
+        <div class="score-num">
+          <span id="scoreDone">0</span><span class="score-slash">/</span><span id="scoreTotal">24</span>
+        </div>
+        <div class="score-label">نتيجة اليوم</div>
+      </div>
+      <div class="score-left">
+        <div class="bar"><div class="bar-fill" id="scoreBar"></div></div>
+        <p class="score-note" id="scoreNote">لسه ما بدأتيش النهارده</p>
+      </div>
+    </section>
+
+    <!-- ================= التابات (الثلاث أقسام) ================= -->
+    <nav class="tabs">
+      <button type="button" class="tab is-active" data-tab="journal">الجورنال</button>
+      <button type="button" class="tab" data-tab="spiritual">الروحاني</button>
+      <button type="button" class="tab" data-tab="study">المذاكرة</button>
+    </nav>
+
+    <main>
+
+      <!-- =========================================================
+           1) الجورنال
+           ========================================================= -->
+      <section class="panel is-active" id="panel-journal">
+
+        <div class="card">
+          <label class="field">
+            <span class="label">العنوان</span>
+            <input type="text" data-path="journal.title" placeholder="مثلاً: يوم هادي ومرتب">
+          </label>
+
+          <label class="field">
+            <span class="label">هدف اليوم</span>
+            <textarea rows="2" data-path="journal.goal" placeholder="النية بتاعت النهارده إيه؟"></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">أولوياتي</h2>
+
+          <div class="priority">
+            <input type="text" data-path="journal.priority1" placeholder="أولوية 1">
+            <label class="check">
+              <input type="checkbox" data-path="journal.done1">
+              <span>خلصتها</span>
+            </label>
+          </div>
+
+          <div class="priority">
+            <input type="text" data-path="journal.priority2" placeholder="أولوية 2">
+            <label class="check">
+              <input type="checkbox" data-path="journal.done2">
+              <span>خلصتها</span>
+            </label>
+          </div>
+
+          <div class="priority">
+            <input type="text" data-path="journal.priority3" placeholder="أولوية 3">
+            <label class="check">
+              <input type="checkbox" data-path="journal.done3">
+              <span>خلصتها</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <label class="field">
+            <span class="label">إحساسي</span>
+            <textarea rows="2" data-path="journal.feeling" placeholder="حاسة بإيه النهارده؟"></textarea>
+          </label>
+
+          <label class="field">
+            <span class="label">راحة وترفيه</span>
+            <textarea rows="2" data-path="journal.rest" placeholder="عملتي إيه عشان ترتاحي؟"></textarea>
+          </label>
+
+          <label class="field">
+            <span class="label">تأمل اليوم</span>
+            <textarea rows="2" data-path="journal.reflection" placeholder="فكرة واقفة معاكي؟"></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">حالتي</h2>
+
+          <div class="grid-3">
+            <label class="field">
+              <span class="label">المزاج</span>
+              <select data-path="journal.mood">
+                <option value="">— اختاري —</option>
+                <option value="منورة">منورة</option>
+                <option value="كويسة">كويسة</option>
+                <option value="عادي">عادي</option>
+                <option value="منخفضة">منخفضة</option>
+                <option value="تعبانة">تعبانة</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">جودة النوم</span>
+              <select data-path="journal.sleepQuality">
+                <option value="">— اختاري —</option>
+                <option value="مرتاحة">مرتاحة</option>
+                <option value="مقبولة">مقبولة</option>
+                <option value="وحشة">وحشة</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">النشاط بعد ما صحيت</span>
+              <select data-path="journal.activity">
+                <option value="">— اختاري —</option>
+                <option value="نشيطة">نشيطة</option>
+                <option value="عادي">عادي</option>
+                <option value="كسلانة">كسلانة</option>
+                <option value="مرهقة">مرهقة</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">عادات اليوم</h2>
+          <p class="hint">الحاجات الصغيرة دي داخلة في نتيجة اليوم من 24، زي نوشن بالظبط.</p>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-path="journal.wroteJournal"><span>كتبت يومياتي</span></label>
+            <label class="check"><input type="checkbox" data-path="journal.wokeOnTime"><span>صحيت في ميعادي</span></label>
+            <label class="check"><input type="checkbox" data-path="journal.sleptOnTime"><span>نمت في ميعادي</span></label>
+            <label class="check"><input type="checkbox" data-path="journal.read"><span>قراءة</span></label>
+            <label class="check"><input type="checkbox" data-path="journal.solvedProblem"><span>حل مشكلة</span></label>
+            <label class="check"><input type="checkbox" data-path="journal.socialFree"><span>سوشيال فري</span></label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="label">مية (كبايات)</span>
+              <input type="number" min="0" max="20" data-path="journal.water" placeholder="8">
+            </label>
+
+            <label class="field">
+              <span class="label">حركة (دقايق)</span>
+              <input type="number" min="0" max="600" data-path="journal.movement" placeholder="30">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2) الروحاني
+           ========================================================= -->
+      <section class="panel" id="panel-spiritual">
+
+        <div class="card">
+          <h2 class="card-title">الصلوات</h2>
+          <p class="hint">لو اختارتي «عذر شرعي» الفرض بيتشال من أصل النتيجة، مش بيتحسب عليكي.</p>
+
+          <div class="prayer">
+            <span class="prayer-name">الفجر</span>
+            <select data-path="spiritual.fajr">
+              <option value="">—</option>
+              <option value="في وقتها">في وقتها</option>
+              <option value="متأخرة">متأخرة</option>
+              <option value="مفيش">مفيش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">الظهر</span>
+            <select data-path="spiritual.dhuhr">
+              <option value="">—</option>
+              <option value="في وقتها">في وقتها</option>
+              <option value="متأخرة">متأخرة</option>
+              <option value="مفيش">مفيش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">العصر</span>
+            <select data-path="spiritual.asr">
+              <option value="">—</option>
+              <option value="في وقتها">في وقتها</option>
+              <option value="متأخرة">متأخرة</option>
+              <option value="مفيش">مفيش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">المغرب</span>
+            <select data-path="spiritual.maghrib">
+              <option value="">—</option>
+              <option value="في وقتها">في وقتها</option>
+              <option value="متأخرة">متأخرة</option>
+              <option value="مفيش">مفيش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">العشاء</span>
+            <select data-path="spiritual.isha">
+              <option value="">—</option>
+              <option value="أخرتها شوية علشان سنة">أخرتها شوية علشان سنة</option>
+              <option value="في وقتها">في وقتها</option>
+              <option value="متأخرة">متأخرة</option>
+              <option value="مفيش">مفيش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">السنن</h2>
+
+          <div class="prayer">
+            <span class="prayer-name">سنة الفجر</span>
+            <select data-path="spiritual.sunnahFajr">
+              <option value="">—</option>
+              <option value="صليتها">صليتها</option>
+              <option value="مصليتهاش">مصليتهاش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">سنة قبل الظهر</span>
+            <select data-path="spiritual.sunnahBeforeDhuhr">
+              <option value="">—</option>
+              <option value="صليتها">صليتها</option>
+              <option value="مصليتهاش">مصليتهاش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">سنة بعد الظهر</span>
+            <select data-path="spiritual.sunnahAfterDhuhr">
+              <option value="">—</option>
+              <option value="صليتها">صليتها</option>
+              <option value="مصليتهاش">مصليتهاش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">سنة المغرب</span>
+            <select data-path="spiritual.sunnahMaghrib">
+              <option value="">—</option>
+              <option value="صليتها">صليتها</option>
+              <option value="مصليتهاش">مصليتهاش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+
+          <div class="prayer">
+            <span class="prayer-name">سنة العشاء</span>
+            <select data-path="spiritual.sunnahIsha">
+              <option value="">—</option>
+              <option value="صليتها">صليتها</option>
+              <option value="مصليتهاش">مصليتهاش</option>
+              <option value="عذر شرعي">عذر شرعي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">الأذكار والقرآن</h2>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-path="spiritual.morningAdhkar"><span>أذكار الصباح</span></label>
+            <label class="check"><input type="checkbox" data-path="spiritual.eveningAdhkar"><span>أذكار المساء</span></label>
+            <label class="check"><input type="checkbox" data-path="spiritual.quranRead"><span>قرأت قرآن</span></label>
+            <label class="check"><input type="checkbox" data-path="spiritual.quranMemorized"><span>حفظت قرآن</span></label>
+            <label class="check"><input type="checkbox" data-path="spiritual.quranRevised"><span>راجعت قرآن</span></label>
+          </div>
+
+          <label class="field">
+            <span class="label">ورد قراءة قرآن</span>
+            <input type="text" data-path="spiritual.wirdRead" placeholder="من سورة … لسورة …">
+          </label>
+
+          <label class="field">
+            <span class="label">ورد حفظ قرآن</span>
+            <input type="text" data-path="spiritual.wirdMemorize" placeholder="حفظت إيه النهارده؟">
+          </label>
+
+          <label class="field">
+            <span class="label">ورد مراجعة قرآن</span>
+            <input type="text" data-path="spiritual.wirdRevise" placeholder="راجعت إيه؟">
+          </label>
+        </div>
+
+        <div class="card">
+          <label class="field">
+            <span class="label">معلومة دينية</span>
+            <textarea rows="2" data-path="spiritual.religiousFact" placeholder="معلومة عجبتك النهارده؟"></textarea>
+          </label>
+
+          <label class="field">
+            <span class="label">موعد أذان الفجر</span>
+            <input type="text" data-path="spiritual.fajrAdhanTime" placeholder="مثلاً: 5:12">
+          </label>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3) المذاكرة
+           ========================================================= -->
+      <section class="panel" id="panel-study">
+
+        <div class="card">
+          <h2 class="card-title">جلسات المذاكرة</h2>
+          <p class="hint">تقدري تسجلي أكتر من جلسة في اليوم، كل جلسة لوحدها.</p>
+
+          <!-- الجلسات بتتضاف هنا بالـ JavaScript -->
+          <div id="sessionsList"></div>
+
+          <button type="button" class="btn primary" id="addSessionBtn">+ جلسة جديدة</button>
+
+          <div class="checks" style="margin-top:18px">
+            <label class="check"><input type="checkbox" data-path="habits.englishStudied"><span>ذاكرت إنجلش</span></label>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p class="sync-status" id="syncStatus">بنجهّز…</p>
+      <p>بياناتك محفوظة في حسابك على السحابة، وفي نسخة على الجهاز كمان لو النت قطع.</p>
+    </footer>
+  </div>
+
+  <!-- مكتبة Supabase (بتتقرأ من CDN، مفيش build ولا npm) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

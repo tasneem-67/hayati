@@ -1,0 +1,609 @@
+/* =========================================================
+   حياتي — style.css (النسخة التانية)
+   كل الألوان والمسافات هنا. الألوان الوردية من البورتفوليو بتاعك:
+   #fba0a7  اللون الأساسي
+   #ee979e  أزرار
+   #cca19b  الأزرار وقت اللمس (hover)
+   الجديد في النسخة دي: شاشة الدخول + شريط المستخدمة + سطر حالة المزامنة.
+   ========================================================= */
+
+/* متغيرات: لو عايزة تغيري لون، غيريه هنا مرة واحدة وخلاص */
+:root {
+  --pink: #fba0a7;
+  --pink-btn: #ee979e;
+  --pink-hover: #cca19b;
+  --beige: #fdf7f2;
+  --card: #ffffff;
+  --line: #f0e2da;
+  --text: #4a3f3f;
+  --muted: #9a8c86;
+  --shadow: 0 6px 18px rgba(204, 161, 155, 0.18);
+  --ok: #6f9a7c;
+  --warn: #b98a5e;
+}
+
+/* تصفير بسيط: نشيل المسافات الافتراضية بتاعة المتصفح */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--beige);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 20px 14px 60px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* ================= شاشة الدخول ================= */
+
+/* وهي مش مسجلة دخول: نخفي التطبيق ونظهر شاشة الدخول */
+body.auth-mode #appRoot {
+  display: none;
+}
+
+body:not(.auth-mode) .auth-screen {
+  display: none;
+}
+
+.auth-screen {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 30px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.auth-logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.auth-sub {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 6px 0 18px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 6px;
+  background: #fdf1ef;
+  border-radius: 14px;
+  padding: 5px;
+  margin-bottom: 18px;
+}
+
+.auth-tab {
+  flex: 1;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 9px 6px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.auth-tab.is-active {
+  background: var(--pink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.auth-card .field {
+  text-align: right;
+}
+
+.auth-msg {
+  font-size: 13px;
+  color: var(--pink-btn);
+  min-height: 20px;
+  margin: 4px 0 12px;
+  text-align: right;
+}
+
+.auth-msg.is-ok {
+  color: var(--ok);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 15px;
+}
+
+.auth-submit[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+/* ================= شريط المستخدمة ================= */
+
+.authbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.auth-email {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 3px 12px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-small {
+  font-size: 12.5px;
+  padding: 5px 12px;
+}
+
+/* ================= الهيدر ================= */
+.header {
+  text-align: center;
+  padding: 10px 0 18px;
+}
+
+.header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.heart {
+  color: var(--pink);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.datebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.datebar input[type="date"] {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+/* ================= كارت النتيجة ================= */
+.score-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: linear-gradient(135deg, #fff 0%, #fff4f4 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.score-right {
+  text-align: center;
+  min-width: 96px;
+}
+
+.score-num {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--pink-btn);
+  line-height: 1.1;
+}
+
+.score-slash {
+  color: var(--muted);
+  margin: 0 4px;
+  font-weight: 400;
+}
+
+.score-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.score-left {
+  flex: 1;
+}
+
+.bar {
+  height: 12px;
+  background: #f7e8e4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pink) 0%, var(--pink-btn) 100%);
+  border-radius: 20px;
+  transition: width 0.25s ease;
+}
+
+.score-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ================= التابات ================= */
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px;
+  margin-bottom: 18px;
+}
+
+.tab {
+  flex: 1;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 6px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab:hover {
+  background: #fdf1ef;
+  color: var(--text);
+}
+
+.tab.is-active {
+  background: var(--pink);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ================= الأقسام والكروت ================= */
+.panel {
+  display: none;
+}
+
+.panel.is-active {
+  display: block;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.card-title::before {
+  content: "♡ ";
+  color: var(--pink);
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: -6px 0 12px;
+}
+
+/* ================= الحقول ================= */
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: #fffdfc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(251, 160, 167, 0.22);
+}
+
+/* شبكة بسيطة للحقول القصيرة */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* الأولويات: خانة كتابة + تشيك بوكس جنبها */
+.priority {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.priority input[type="text"] {
+  flex: 1;
+}
+
+.priority:last-child {
+  margin-bottom: 0;
+}
+
+/* ================= التشيك بوكسات ================= */
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pink-btn);
+  cursor: pointer;
+}
+
+/* ================= الصلوات ================= */
+.prayer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.prayer:last-child {
+  margin-bottom: 0;
+}
+
+.prayer-name {
+  width: 110px;
+  font-size: 14.5px;
+  flex-shrink: 0;
+}
+
+.prayer select {
+  flex: 1;
+}
+
+/* ================= جلسات المذاكرة ================= */
+.session {
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #fffbf9;
+}
+
+.session-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.session-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pink-btn);
+}
+
+.btn-delete {
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: #fdeeee;
+  border-color: var(--pink);
+  color: var(--pink-btn);
+}
+
+/* ================= الأزرار ================= */
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.primary {
+  background: var(--pink-btn);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn.primary:hover {
+  background: var(--pink-hover);
+}
+
+.btn.ghost {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.btn.ghost:hover {
+  background: var(--pink-hover);
+  color: #fff;
+  border-color: var(--pink-hover);
+}
+
+/* ================= الفوتر ================= */
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 26px;
+  line-height: 1.9;
+}
+
+/* سطر حالة المزامنة */
+.sync-status {
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.sync-status.is-ok {
+  color: var(--ok);
+}
+
+.sync-status.is-busy {
+  color: var(--muted);
+}
+
+.sync-status.is-offline {
+  color: var(--warn);
+}
+
+/* ================= الموبايل ================= */
+@media (max-width: 560px) {
+  body {
+    padding: 14px 10px 50px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .auth-card {
+    padding: 22px 16px;
+  }
+
+  .score-card {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .score-left {
+    width: 100%;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .prayer-name {
+    width: 92px;
+    font-size: 13.5px;
+  }
+
+  .datebar .btn {
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+}
